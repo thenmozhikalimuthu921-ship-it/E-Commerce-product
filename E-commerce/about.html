@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - MyShop</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #111;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav h1 {
+      color: #ffcc00;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #ffcc00;
+      transition: .3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 28px;
+      color: #ffcc00;
+      cursor: pointer;
+    }
+
+    /* About Section */
+    .about {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+      animation: fadeUp 1.5s ease-in-out;
+    }
+
+    .about h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    .about p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* Cards for Mission & Values */
+    .about-cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      width: 260px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: .4s;
+      animation: slideIn 1.2s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #ffcc00;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 30px;
+    }
+
+    footer .social-icons a {
+      color: #ffcc00;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer .social-icons a:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: #222;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 15px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .about-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav>
+    <h1>🛒 QuickCart</h1>
+    <ul id="menuList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+      <li><a href="signin.html">Sign In</a></li>
+    </ul>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </nav>
+
+  <!-- ✅ About Content -->
+  <section class="about">
+    <h2>About Us</h2>
+    <p>Welcome to <b>MyShop</b> — your one-stop destination for quality products at affordable prices.
+      Our mission is to bring the latest trends in electronics, fashion, and lifestyle directly to you.</p>
+    <p>We believe in customer satisfaction, quick delivery, and secure payments.
+      With thousands of happy customers, MyShop is growing rapidly as a trusted e-commerce platform.</p>
+
+    <!-- ✅ Cards for Mission & Values -->
+    <div class="about-cards">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>Deliver high-quality products at the best prices and make online shopping enjoyable.</p>
+      </div>
+      <div class="card">
+        <h3>Our Values</h3>
+        <p>Trust, innovation, and customer-first service define everything we do at MyShop.</p>
+      </div>
+      <div class="card">
+        <h3>Why Choose Us?</h3>
+        <p>Secure payments, fast delivery, and a wide variety of products for every need.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>© 2025 MyShop. All Rights Reserved.</p>
+    <div class="social-icons">
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <!-- ✅ JavaScript -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("menuList").classList.toggle("active");
+    }
+  </script>
+</body>
+
+</html>

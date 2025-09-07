@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickCart-checkOut</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    nav {
+      background: #111;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    nav a {
+      color: #ffcc00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #111;
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #111;
+      color: #fff;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .remove-btn {
+      padding: 6px 12px;
+      background: #e91e63;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #c2185b;
+    }
+
+    .checkout {
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    .checkout button {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #ffcc00;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .checkout button:hover {
+      background: #111;
+      color: #ffcc00;
+    }
+
+    #orderDetails {
+      display: none;
+      margin-top: 30px;
+    }
+
+    #orderForm input,
+    #orderForm select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    #orderForm button {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #orderForm button:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>🛒 MyShop - Cart</h2>
+    <a href="index.html">⬅ Back to Shop</a>
+  </nav>
+
+  <h1>Your Shopping Cart</h1>
+
+  <div class="cart-container">
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="checkout">
+      <h3>Total: ₹<span id="totalPrice">0</span></h3>
+      <button onclick="checkout()">Proceed to Checkout</button>
+    </div>
+
+    <!-- Order Details + Form -->
+    <div id="orderDetails">
+      <h2>Order Details</h2>
+      <table id="orderTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <h3>Total: ₹<span id="orderTotal">0</span></h3>
+
+      <div id="orderForm">
+        <h3>Enter Your Details</h3>
+        <input type="text" id="userName" placeholder="Full Name" required>
+        <input type="email" id="userEmail" placeholder="Email" required>
+        <input type="text" id="userAddress" placeholder="Address" required>
+        <input type="tel" id="userPhone" placeholder="Phone Number" required>
+        <h3>Payment Method</h3>
+        <select id="paymentMethod" required>
+          <option value="">--Select Payment--</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="UPI">UPI</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+        </select>
+        <button onclick="confirmOrder()">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [
+      { name: "Smartphone", img: "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&h=400", price: 15000 },
+      { name: "Sneakers", img: "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&h=400", price: 4500 }
+    ];
+
+    const tbody = document.querySelector("#cartTable tbody");
+    const totalPriceEl = document.getElementById("totalPrice");
+
+    function renderCart() {
+      tbody.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        tbody.innerHTML += `
+      <tr>
+        <td><img src="${item.img}" alt="${item.name}"></td>
+        <td>${item.name}</td>
+        <td>₹${item.price}</td>
+        <td><button class="remove-btn" onclick="removeItem(${index})">❌ Remove</button></td>
+      </tr>
+    `;
+      });
+      totalPriceEl.textContent = total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) { alert("Your cart is empty 🛒"); return; }
+      document.getElementById("orderDetails").style.display = "block";
+      const orderTbody = document.querySelector("#orderTable tbody");
+      orderTbody.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        orderTbody.innerHTML += `<tr><td>${item.name}</td><td>₹${item.price}</td></tr>`;
+      });
+      document.getElementById("orderTotal").textContent = total;
+    }
+
+    function confirmOrder() {
+      const name = document.getElementById("userName").value;
+      const email = document.getElementById("userEmail").value;
+      const address = document.getElementById("userAddress").value;
+      const phone = document.getElementById("userPhone").value;
+      const payment = document.getElementById("paymentMethod").value;
+
+      if (!name || !email || !address || !phone || !payment) {
+        alert("Please fill all details and select payment method!");
+        return;
+      }
+
+      const order = {
+        user: { name, email, address, phone, payment },
+        products: cart,
+        total: cart.reduce((sum, p) => sum + p.price, 0)
+      };
+
+      console.log("Order Details:", order);
+      alert(`✅ Order Confirmed! Thank you, ${name}. Payment Method: ${payment}`);
+      localStorage.removeItem("cart");
+      cart = [];
+      renderCart();
+      document.getElementById("orderDetails").style.display = "none";
+    }
+
+    renderCart();
+  </script>
+
+</body>
+
+</html>

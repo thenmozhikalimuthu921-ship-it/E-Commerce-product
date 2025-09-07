@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - QuickCart</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #111;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav h1 {
+      color: #ffcc00;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #ffcc00;
+      transition: .3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 28px;
+      color: #ffcc00;
+      cursor: pointer;
+    }
+
+    /* Checkout Form */
+    .checkout-container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .checkout-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      color: #111;
+    }
+
+    /* Confirm Animation */
+    .confirmation {
+      text-align: center;
+      padding: 50px;
+      display: none;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .confirmation h2 {
+      font-size: 28px;
+      color: #28a745;
+      margin-top: 20px;
+    }
+
+    .checkmark {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 5px solid #28a745;
+      position: relative;
+      animation: pop 0.6s ease forwards;
+    }
+
+    .checkmark::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 35px;
+      width: 25px;
+      height: 50px;
+      border: solid #28a745;
+      border-width: 0 6px 6px 0;
+      transform: rotate(45deg);
+      animation: draw 0.6s ease forwards 0.6s;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes draw {
+      from {
+        height: 0;
+        width: 0;
+      }
+
+      to {
+        height: 50px;
+        width: 25px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .checkout-container {
+        margin: 20px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>🛒 MyShop</h1>
+    <ul id="menuList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+      <li><a href="signin.html">Sign In</a></li>
+    </ul>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </nav>
+
+  <!-- Checkout Form -->
+  <div class="checkout-container" id="checkoutForm">
+    <h2>Order Details</h2>
+    <form onsubmit="placeOrder(event)">
+      <label>Full Name</label>
+      <input type="text" id="name" required>
+
+      <label>Email</label>
+      <input type="email" id="email" required>
+
+      <label>Phone</label>
+      <input type="text" id="phone" required>
+
+      <label>Address</label>
+      <textarea id="address" required></textarea>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="confirmation" id="confirmation">
+    <div class="checkmark"></div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for shopping with <b>MyShop</b>. Your items will be delivered soon 🚚.</p>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menuList").classList.toggle("active");
+    }
+
+    function placeOrder(event) {
+      event.preventDefault();
+      // clear cart after order
+      localStorage.removeItem("cart");
+
+      // hide form, show confirmation
+      document.getElementById("checkoutForm").style.display = "none";
+      document.getElementById("confirmation").style.display = "block";
+
+      // auto redirect after 3 sec
+      setTimeout(() => { window.location.href = "index.html"; }, 3000);
+    }
+  </script>
+</body>
+
+</html>

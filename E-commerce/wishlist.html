@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickCart-My Wishlist</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f8f8;
+      color: #333;
+    }
+
+    nav {
+      background: #111;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    nav a {
+      color: #ffcc00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #111;
+    }
+
+    .wishlist-container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #111;
+      color: #fff;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .remove-btn {
+      background: #e91e63;
+      color: #fff;
+    }
+
+    .remove-btn:hover {
+      background: #c2185b;
+    }
+
+    .cart-btn {
+      background: #4caf50;
+      color: #fff;
+    }
+
+    .cart-btn:hover {
+      background: #2e7d32;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>❤️ MyShop - Wishlist</h2>
+    <a href="index.html">⬅ Back to Shop</a>
+  </nav>
+
+  <h1>Your Wishlist</h1>
+
+  <div class="wishlist-container">
+    <table id="wishlistTable">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const tbody = document.querySelector("#wishlistTable tbody");
+
+    function renderWishlist() {
+      tbody.innerHTML = "";
+
+      wishlist.forEach((item, index) => {
+        let row = `
+        <tr>
+          <td><img src="${item.img}" alt="${item.name}"></td>
+          <td>${item.name}</td>
+          <td>
+            <button class="btn cart-btn" onclick="moveToCart(${index})">🛒 Move to Cart</button>
+            <button class="btn remove-btn" onclick="removeItem(${index})">❌ Remove</button>
+          </td>
+        </tr>
+      `;
+        tbody.innerHTML += row;
+      });
+
+      if (wishlist.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">No items in wishlist ❤️</td></tr>`;
+      }
+    }
+
+    function removeItem(index) {
+      wishlist.splice(index, 1);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      renderWishlist();
+    }
+
+    function moveToCart(index) {
+      let item = wishlist[index];
+      cart.push(item);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      removeItem(index);
+      alert(item.name + " moved to Cart 🛒");
+    }
+
+    renderWishlist();
+  </script>
+
+</body>
+
+</html>

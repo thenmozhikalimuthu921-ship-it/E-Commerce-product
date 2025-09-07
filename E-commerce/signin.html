@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - QuickCart</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #111, #ffcc00);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 350px;
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 100%;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      position: relative;
+    }
+
+    .card.flip {
+      transform: rotateY(180deg);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #111;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #111;
+      color: #fff;
+      font-size: 16px;
+      transition: .3s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      color: #111;
+    }
+
+    .toggle {
+      margin-top: 15px;
+      color: #555;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Back face */
+    .back {
+      transform: rotateY(180deg);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 30px;
+      backface-visibility: hidden;
+    }
+
+    .front {
+      backface-visibility: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="card" id="card">
+      <!-- Sign In -->
+      <div class="front">
+        <h2>Sign In</h2>
+        <input type="text" id="loginUser" placeholder="Username" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+        <button onclick="login()">Sign In</button>
+        <p class="toggle" onclick="flipCard()">Don’t have an account? Sign Up</p>
+      </div>
+
+      <!-- Sign Up -->
+      <div class="back">
+        <h2>Sign Up</h2>
+        <input type="text" id="regUser" placeholder="Username" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPass" placeholder="Password" required>
+        <button onclick="register()">Register</button>
+        <p class="toggle" onclick="flipCard()">Already have an account? Sign In</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+
+    function flipCard() {
+      card.classList.toggle("flip");
+    }
+
+    // Register User
+    function register() {
+      let user = document.getElementById("regUser").value;
+      let email = document.getElementById("regEmail").value;
+      let pass = document.getElementById("regPass").value;
+
+      if (user && email && pass) {
+        localStorage.setItem("user", JSON.stringify({ user, email, pass }));
+        alert("Account Created ✅ Now Sign In");
+        flipCard();
+      } else {
+        alert("Please fill all fields!");
+      }
+    }
+
+    // Login User
+    function login() {
+      let loginUser = document.getElementById("loginUser").value;
+      let loginPass = document.getElementById("loginPass").value;
+      let saved = JSON.parse(localStorage.getItem("user"));
+
+      if (saved && loginUser === saved.user && loginPass === saved.pass) {
+        alert("Welcome back " + saved.user + " 🎉");
+        window.location.href = "index.html";
+      } else {
+        alert("Invalid credentials ❌");
+      }
+    }
+  </script>
+</body>
+
+</html>

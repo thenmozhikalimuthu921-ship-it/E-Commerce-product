@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickCart-Product</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navigation */
+    nav {
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+
+    nav .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav .nav-links li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media(max-width:768px) {
+      nav .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111;
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        border-radius: 0 0 8px 8px;
+      }
+
+      nav .nav-links.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        color: #ffcc00;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://source.unsplash.com/1600x600/?shopping,mall') no-repeat center/cover;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .shop-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #ffcc00;
+      color: #111;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shop-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.4);
+      transition: 0.4s;
+    }
+
+    .shop-btn:hover::before {
+      left: 100%;
+    }
+
+    .shop-btn:hover {
+      background: #111;
+      color: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    /* Shake animation on click */
+    @keyframes shake {
+      0% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-10px);
+      }
+
+      40% {
+        transform: translateX(10px);
+      }
+
+      60% {
+        transform: translateX(-10px);
+      }
+
+      80% {
+        transform: translateX(10px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .hero.shake {
+      animation: shake 0.6s ease-in-out;
+    }
+
+    /* Category Tabs */
+    .tabs {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .tabs button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ddd;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .tabs button.active,
+    .tabs button:hover {
+      background: #ffcc00;
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 10px;
+    }
+
+    .actions button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .wishlist {
+      background: #e91e63;
+      color: #fff;
+    }
+
+    .cart {
+      background: #4caf50;
+      color: #fff;
+    }
+
+    .wishlist:hover {
+      background: #c2185b;
+    }
+
+    .cart:hover {
+      background: #2e7d32;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">QuickCart</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="signin.html">Sign In</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Explore Our Products</h1>
+      <p>Click a category to view products</p>
+      <a href="#productList" class="shop-btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showCategory('electronics',event)">Electronics</button>
+    <button class="tab-btn" onclick="showCategory('shoes',event)">Shoes</button>
+    <button class="tab-btn" onclick="showCategory('dresses',event)">Dresses</button>
+    <button class="tab-btn" onclick="showCategory('makeup',event)">Makeup</button>
+    <button class="tab-btn" onclick="showCategory('skincare',event)">Skincare</button>
+    <button class="tab-btn" onclick="showCategory('accessories',event)">Accessories</button>
+    <button class="tab-btn" onclick="showCategory('western',event)">Western</button>
+  </div>
+
+  <!-- Products -->
+  <div class="products" id="productList"></div>
+
+  <!-- Footer -->
+  <!-- Footer Start -->
+  <footer style="background:#111;color:#fff;padding:40px 20px;margin-top:50px;">
+    <div style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;">
+
+      <!-- About -->
+      <div style="flex:1;min-width:200px;margin:10px;">
+        <h3>About MyShop</h3>
+        <p>We provide the best products for your daily needs. Shop smart, shop easy!</p>
+      </div>
+
+      <!-- Links -->
+      <div style="flex:1;min-width:200px;margin:10px;">
+        <h3>Quick Links</h3>
+        <ul style="list-style:none;">
+          <li><a href="index.html" style="color:#ffcc00;text-decoration:none;">Home</a></li>
+          <li><a href="about.html" style="color:#ffcc00;text-decoration:none;">About</a></li>
+          <li><a href="contact.html" style="color:#ffcc00;text-decoration:none;">Contact</a></li>
+          <li><a href="cart.html" style="color:#ffcc00;text-decoration:none;">Cart</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div style="flex:1;min-width:200px;margin:10px;">
+        <h3>Contact Us</h3>
+        <p>Email: QuickCart@myshop.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: 123, Main Street, Madurai, India</p>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:20px;color:#ffcc00;">
+      &copy; 2025 MyShop. All Rights Reserved.
+    </div>
+  </footer>
+  <!-- Footer End -->
+
+
+  <script>
+    /* Menu toggle */
+    function toggleMenu() {
+      document.querySelector(".nav-links").classList.toggle("show");
+    }
+
+    /* Hero button shake + scroll */
+    document.querySelector(".shop-btn").addEventListener("click", function (e) {
+      e.preventDefault();
+      const hero = document.querySelector(".hero");
+      hero.classList.add("shake");
+      setTimeout(() => hero.classList.remove("shake"), 600);
+      document.querySelector("#productList").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* Product Data (API Images) */
+    const products = {
+      electronics: [
+        { name: "Smartphone", img: "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&h=400" },
+        { name: "Laptop", img: "https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&h=400" },
+        { name: "Camera", img: "https://images.pexels.com/photos/51383/camera-photography-dslr-photographer-51383.jpeg?auto=compress&cs=tinysrgb&h=400" }
+      ],
+      shoes: [
+        { name: "Sneakers", img: "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&h=400" },
+        { name: "Boots", img: "https://images.pexels.com/photos/2529149/pexels-photo-2529149.jpeg?auto=compress&cs=tinysrgb&h=400" },
+        { name: "Heels", img: "https://images.pexels.com/photos/2529150/pexels-photo-2529150.jpeg?auto=compress&cs=tinysrgb&h=400" }
+      ],
+      dresses: [
+        { name: "Evening Dress", img: "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg?auto=compress&cs=tinysrgb&h=400" },
+        { name: "Casual Dress", img: "dresses.webp" },
+        { name: "Party Dress", img: "https://images.pexels.com/photos/191115/pexels-photo-191115.jpeg?auto=compress&cs=tinysrgb&h=400" }
+      ],
+      makeup: [
+        { name: "Lipstick", img: "https://source.unsplash.com/400x400/?lipstick" },
+        { name: "Foundation", img: "https://source.unsplash.com/400x400/?foundation" },
+        { name: "Mascara", img: "https://source.unsplash.com/400x400/?mascara" }
+      ],
+      skincare: [
+        { name: "Moisturizer", img: "https://source.unsplash.com/400x400/?moisturizer" },
+        { name: "Serum", img: "https://source.unsplash.com/400x400/?serum" },
+        { name: "Facewash", img: "https://source.unsplash.com/400x400/?facewash" }
+      ],
+      accessories: [
+        { name: "Watch", img: "https://source.unsplash.com/400x400/?watch" },
+        { name: "Sunglasses", img: "https://source.unsplash.com/400x400/?sunglasses" },
+        { name: "Bag", img: "https://source.unsplash.com/400x400/?bag" }
+      ],
+      western: [
+        { name: "Jeans", img: "https://source.unsplash.com/400x400/?jeans" },
+        { name: "Jacket", img: "https://source.unsplash.com/400x400/?jacket" },
+        { name: "Top", img: "https://source.unsplash.com/400x400/?fashion-top" }
+      ]
+    };
+
+    /* LocalStorage for Cart & Wishlist */
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    /* Show Products */
+    function showCategory(category, evt) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      evt.target.classList.add("active");
+
+      const list = document.getElementById("productList");
+      list.innerHTML = "";
+      products[category].forEach((p) => {
+        list.innerHTML += `
+      <div class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>₹${Math.floor(Math.random() * 5000) + 500}</p>
+        <div class="actions">
+          <button class="wishlist" onclick="addToWishlist('${p.name}','${p.img}')">❤️ Wishlist</button>
+          <button class="cart" onclick="addToCart('${p.name}','${p.img}')">🛒 Add</button>
+        </div>
+      </div>
+    `;
+      });
+    }
+
+    /* Add to Cart */
+    function addToCart(name, img) {
+      cart.push({ name, img });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to Cart 🛒");
+    }
+
+    /* Add to Wishlist */
+    function addToWishlist(name, img) {
+      wishlist.push({ name, img });
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      alert(name + " added to Wishlist ❤️");
+    }
+
+    /* Default Category Load */
+    showCategory("electronics", { target: document.querySelector(".tab-btn") });
+  </script>
+</body>
+
+</html>
